@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151d2b">
+    <title>Формули и изчисления — LeadPredictor</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <a class="brand" href="index.html" aria-label="Начало на LeadPredictor">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 7.5A2.5 2.5 0 0 1 7.5 5h17A2.5 2.5 0 0 1 27 7.5v3.2a2.5 2.5 0 0 1-.55 1.56L19 21.3v5.2a1.5 1.5 0 0 1-2.25 1.3l-3-1.72A1.5 1.5 0 0 1 13 24.78V21.3l-7.45-9.04A2.5 2.5 0 0 1 5 10.7V7.5Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name"><span>Lead</span>Predictor</span>
+        </a>
+        <nav class="page-navigation" aria-label="Навигация">
+          <a class="page-button" href="index.html">← Обратно към калкулатора</a>
+        </nav>
+      </aside>
+
+      <section class="formula-workspace">
+        <header class="formula-header panel">
+          <h1>Формули за планиране на кампания</h1>
+          <p>Използвайте тези изчисления, за да определите колко клиенти, потенциални клиенти и контакти са необходими за постигане на целевия оборот.</p>
+        </header>
+
+        <section class="formula-list" aria-label="Формули">
+          <article class="formula-card panel">
+            <h2>Формула 01: Необходим брой клиенти</h2>
+            <p>Необходимият брой клиенти за постигане на посочения оборот при дадена средна стойност на поръчката се изчислява, като разделим оборота на средната стойност на поръчката.</p>
+            <output class="formula-equation">Оборот ÷ Средна стойност на поръчката = Необходим брой клиенти</output>
+          </article>
+
+          <article class="formula-card panel">
+            <h2>Формула 02: Необходим брой потенциални клиенти (leads)</h2>
+            <p>Броят потенциални клиенти се изчислява според броя клиенти и процента на отговор от потенциалните клиенти.</p>
+            <output class="formula-equation">Клиенти × 100 ÷ Процент на отговор от потенциални клиенти = Потенциални клиенти</output>
+          </article>
+
+          <article class="formula-card panel">
+            <h2>Формула 03: Необходим брой контакти (prospects)</h2>
+            <p>Броят контакти се изчислява според броя потенциални клиенти и процента на отговор от контактите.</p>
+            <output class="formula-equation">Потенциални клиенти × 100 ÷ Процент на отговор от контакти = Контакти</output>
+          </article>
+        </section>
+
+        <p class="formula-note">За планиране се закръгля нагоре до следващото цяло число, за да се достигне необходимият минимум.</p>
+      </section>
+    </main>
+  </body>
+</html>

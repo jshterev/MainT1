@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="bg">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#151d2b">
     <title>LeadPredictor — Campaign calculator</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <main class="app">
       <aside class="sidebar">
-        <a class="brand" href="#" aria-label="LeadPredictor home">
+        <a class="brand" href="#" aria-label="LeadPredictor home" data-copy-aria="brandHome">
           <span class="brand-icon" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none">
               <path d="M5 7.5A2.5 2.5 0 0 1 7.5 5h17A2.5 2.5 0 0 1 27 7.5v3.2a2.5 2.5 0 0 1-.55 1.56L19 21.3v5.2a1.5 1.5 0 0 1-2.25 1.3l-3-1.72A1.5 1.5 0 0 1 13 24.78V21.3l-7.45-9.04A2.5 2.5 0 0 1 5 10.7V7.5Z" fill="currentColor"/>
@@ -19,21 +20,26 @@
           <span class="brand-name"><span>Lead</span>Predictor</span>
         </a>
 
-        <section class="controls" aria-label="Campaign settings">
+        <section class="controls" aria-label="Campaign settings" data-copy-aria="campaignSettings">
           <label class="field">
             <span data-copy="language">Language</span>
             <select id="language">
-              <option value="en">🇺🇸 English</option>
-              <option value="bg">🇧🇬 Български</option>
+              <option value="en" data-copy="englishOption">🇺🇸 English</option>
+              <option value="bg" data-copy="bulgarianOption" selected>🇧🇬 Български</option>
+              <option value="es" data-copy="spanishOption">🇪🇸 Español</option>
+              <option value="de" data-copy="germanOption">🇩🇪 Deutsch</option>
+              <option value="fr" data-copy="frenchOption">🇫🇷 Français</option>
+              <option value="el" data-copy="greekOption">🇬🇷 Ελληνικά</option>
+              <option value="ro" data-copy="romanianOption">🇷🇴 Română</option>
             </select>
           </label>
 
           <label class="field">
             <span data-copy="currency">Currency</span>
             <select id="currency">
-              <option value="USD">＄ US Dollar</option>
-              <option value="EUR">€ Euro</option>
-              <option value="GBP">£ Pound Sterling</option>
+              <option value="USD" data-copy="usd">＄ Американски долар</option>
+              <option value="EUR" data-copy="eur">€ Евро</option>
+              <option value="GBP" data-copy="gbp">£ Британска лира</option>
             </select>
           </label>
 
@@ -63,11 +69,12 @@
             </span>
           </label>
           <p class="form-error" id="formError" role="alert" hidden></p>
+          <a class="page-button" href="formulas.html" data-copy="formulasPage">Формули и изчисления</a>
         </section>
       </aside>
 
       <section class="workspace">
-        <section class="overview panel" aria-label="Campaign forecast">
+        <section class="overview panel" aria-label="Campaign forecast" data-copy-aria="campaignForecast">
           <div class="chart-area">
             <div class="chart" id="chart" role="img" aria-label="Monthly campaign forecast">
               <div class="chart-y-title" data-copy="months">Months</div>
@@ -80,7 +87,7 @@
             </div>
           </div>
 
-          <section class="results" aria-label="Forecast totals">
+          <section class="results" aria-label="Forecast totals" data-copy-aria="forecastTotals">
             <article class="result-card prospect-card">
               <div class="card-heading">
                 <span class="card-icon" aria-hidden="true">
@@ -117,7 +124,7 @@
           </section>
         </section>
 
-        <section class="sliders panel" aria-label="Response rates">
+        <section class="sliders panel" aria-label="Response rates" data-copy-aria="responseRates">
           <label class="slider-row">
             <span class="slider-heading">
               <span data-copy="leadResponseRate">Lead Response Rate</span>

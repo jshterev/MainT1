@@ -156,6 +156,95 @@ select {
   font-size: 12px;
 }
 
+.page-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid #647286;
+  border-radius: 8px;
+  color: var(--text);
+  background: #303d50;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.page-button:hover {
+  border-color: #aab6c7;
+  background: #3a4960;
+}
+
+.page-navigation .page-button {
+  width: 100%;
+}
+
+.formula-workspace {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formula-header {
+  padding: 26px 30px;
+}
+
+.formula-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.formula-header p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.formula-list {
+  display: grid;
+  gap: 16px;
+}
+
+.formula-card {
+  padding: 22px 26px;
+}
+
+.formula-card h2 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.formula-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.formula-equation {
+  display: block;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--panel-border);
+  border-radius: 9px;
+  color: #f4f6fa;
+  background: #172131;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 650;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.formula-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .workspace {
   display: grid;
   min-width: 0;
@@ -563,6 +652,10 @@ a:focus-visible {
     padding: 17px;
   }
 
+  .controls > .page-button {
+    grid-column: 1 / -1;
+  }
+
   .field {
     gap: 6px;
   }
@@ -634,6 +727,11 @@ a:focus-visible {
   .sliders {
     gap: 24px;
     padding: 22px 18px;
+  }
+
+  .formula-header,
+  .formula-card {
+    padding: 20px 18px;
   }
 }
 
