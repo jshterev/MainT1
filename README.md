@@ -1,0 +1,2 @@
+Explain the topic of my website.
+The purpose of this project is to create a simple calculator. It should calculate the number of customers required to achieve a specified turnover—given a specific average order value—as well as the necessary number of potential customers and the required number of contacts. 
