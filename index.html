@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#151d2b">
+    <title>LeadPredictor — Campaign calculator</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="app">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="LeadPredictor home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 7.5A2.5 2.5 0 0 1 7.5 5h17A2.5 2.5 0 0 1 27 7.5v3.2a2.5 2.5 0 0 1-.55 1.56L19 21.3v5.2a1.5 1.5 0 0 1-2.25 1.3l-3-1.72A1.5 1.5 0 0 1 13 24.78V21.3l-7.45-9.04A2.5 2.5 0 0 1 5 10.7V7.5Z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-name"><span>Lead</span>Predictor</span>
+        </a>
+
+        <section class="controls" aria-label="Campaign settings">
+          <label class="field">
+            <span data-copy="language">Language</span>
+            <select id="language">
+              <option value="en">🇺🇸 English</option>
+              <option value="bg">🇧🇬 Български</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-copy="currency">Currency</span>
+            <select id="currency">
+              <option value="USD">＄ US Dollar</option>
+              <option value="EUR">€ Euro</option>
+              <option value="GBP">£ Pound Sterling</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-copy="campaignStart">Campaign Start</span>
+            <input id="startDate" type="date" value="2026-05-08">
+          </label>
+
+          <label class="field">
+            <span data-copy="campaignEnd">Campaign End</span>
+            <input id="endDate" type="date" value="2026-11-04">
+          </label>
+
+          <label class="field">
+            <span data-copy="totalRevenue">Total Revenue</span>
+            <span class="number-input">
+              <span class="currency-symbol" aria-hidden="true">$</span>
+              <input id="revenue" type="number" min="0" step="100" value="10000" inputmode="decimal">
+            </span>
+          </label>
+
+          <label class="field">
+            <span data-copy="averageOrder">Avg. Order Value</span>
+            <span class="number-input">
+              <span class="currency-symbol" aria-hidden="true">$</span>
+              <input id="averageOrder" type="number" min="0.01" step="100" value="1000" inputmode="decimal">
+            </span>
+          </label>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <section class="overview panel" aria-label="Campaign forecast">
+          <div class="chart-area">
+            <div class="chart" id="chart" role="img" aria-label="Monthly campaign forecast">
+              <div class="chart-y-title" data-copy="months">Months</div>
+              <div class="chart-y-axis" id="yAxis" aria-hidden="true"></div>
+              <div class="plot">
+                <div class="grid-lines" id="gridLines" aria-hidden="true"></div>
+                <div class="plot-rows" id="plotRows"></div>
+              </div>
+              <div class="chart-x-axis" id="xAxis" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <section class="results" aria-label="Forecast totals">
+            <article class="result-card prospect-card">
+              <div class="card-heading">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 8h10M7 12h6" /></svg>
+                </span>
+                <h2 data-copy="prospects">Prospects</h2>
+                <strong id="prospectRate">100%</strong>
+              </div>
+              <p class="result-value" id="prospectsValue">125</p>
+              <div class="card-track"><span id="prospectTrack"></span></div>
+            </article>
+            <article class="result-card lead-card">
+              <div class="card-heading">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 19c.6-3.1 3.2-5 7-5s6.4 1.9 7 5" /></svg>
+                </span>
+                <h2 data-copy="leads">Leads</h2>
+                <strong id="leadRate">20%</strong>
+              </div>
+              <p class="result-value" id="leadsValue">25</p>
+              <div class="card-track"><span id="leadTrack"></span></div>
+            </article>
+            <article class="result-card customer-card">
+              <div class="card-heading">
+                <span class="card-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" /></svg>
+                </span>
+                <h2 data-copy="customers">Customers</h2>
+                <strong id="customerRate">8%</strong>
+              </div>
+              <p class="result-value" id="customersValue">10</p>
+              <div class="card-track"><span id="customerTrack"></span></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="sliders panel" aria-label="Response rates">
+          <label class="slider-row">
+            <span class="slider-heading">
+              <span data-copy="leadResponseRate">Lead Response Rate</span>
+              <strong id="leadSliderValue">40.00%</strong>
+            </span>
+            <input id="leadSlider" type="range" min="1" max="100" value="40">
+          </label>
+          <label class="slider-row">
+            <span class="slider-heading">
+              <span data-copy="prospectResponseRate">Prospect Response Rate</span>
+              <strong id="prospectSliderValue">20.00%</strong>
+            </span>
+            <input id="prospectSlider" type="range" min="1" max="100" value="20">
+          </label>
+        </section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
