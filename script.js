@@ -267,6 +267,11 @@ const gridLines = byId("gridLines");
 const xAxis = byId("xAxis");
 const yAxis = byId("yAxis");
 const formError = byId("formError");
+const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+
+if (Object.prototype.hasOwnProperty.call(translations, requestedLanguage)) {
+  languageInput.value = requestedLanguage;
+}
 
 function copy() {
   return translations[languageInput.value] || translations.en;
@@ -408,6 +413,9 @@ function applyLanguage() {
   const labels = copy();
   document.documentElement.lang = languageInput.value;
   document.title = labels.title;
+  document.querySelectorAll('[data-page-link="formulas"]').forEach((link) => {
+    link.href = `formulas.html?lang=${encodeURIComponent(languageInput.value)}`;
+  });
   document.querySelectorAll("[data-copy]").forEach((element) => {
     const key = element.dataset.copy;
     element.textContent = labels[key];
