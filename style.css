@@ -150,6 +150,32 @@ select {
   pointer-events: none;
 }
 
+.currency-rate-details {
+  display: grid;
+  gap: 5px;
+  margin-top: -12px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.currency-rate {
+  margin: 0;
+  color: var(--text);
+}
+
+.currency-rate-source {
+  width: fit-content;
+  color: #b7c4d6;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.currency-rate-source:hover {
+  color: #fff;
+}
+
 .form-error {
   margin: -8px 0 0;
   color: #ffb7b7;
@@ -669,6 +695,11 @@ a:focus-visible {
   .form-error {
     grid-column: 1 / -1;
     margin: 0;
+  }
+
+  .currency-rate-details {
+    grid-column: 1 / -1;
+    margin-top: -4px;
   }
 
   .workspace {

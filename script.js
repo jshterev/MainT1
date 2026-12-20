@@ -12,6 +12,10 @@ const translations = {
     usd: "＄ US Dollar",
     eur: "€ Euro",
     gbp: "£ Pound Sterling",
+    currencyRateLoading: "Loading BNB exchange rate…",
+    currencyRateUnavailable: "BNB exchange rate is currently unavailable.",
+    currencyRateLine: "BNB rate for {date}: 1 EUR = {rate} {currency}",
+    currencyRateSource: "Source: Bulgarian National Bank (BNB)",
     campaignStart: "Campaign Start",
     campaignEnd: "Campaign End",
     totalRevenue: "Total Revenue",
@@ -48,6 +52,10 @@ const translations = {
     usd: "＄ Американски долар",
     eur: "€ Евро",
     gbp: "£ Британска лира",
+    currencyRateLoading: "Зареждане на курса от БНБ…",
+    currencyRateUnavailable: "Курсът от БНБ в момента не е достъпен.",
+    currencyRateLine: "Курс на БНБ за {date}: 1 EUR = {rate} {currency}",
+    currencyRateSource: "Източник: Българска народна банка (БНБ)",
     campaignStart: "Начало на кампанията",
     campaignEnd: "Край на кампанията",
     totalRevenue: "Общи приходи",
@@ -84,6 +92,10 @@ const translations = {
     usd: "＄ Dólar estadounidense",
     eur: "€ Euro",
     gbp: "£ Libra esterlina",
+    currencyRateLoading: "Cargando el tipo de cambio del BNB…",
+    currencyRateUnavailable: "El tipo de cambio del BNB no está disponible.",
+    currencyRateLine: "Tipo del BNB para el {date}: 1 EUR = {rate} {currency}",
+    currencyRateSource: "Fuente: Banco Nacional de Bulgaria (BNB)",
     campaignStart: "Inicio de campaña",
     campaignEnd: "Fin de campaña",
     totalRevenue: "Ingresos totales",
@@ -120,6 +132,10 @@ const translations = {
     usd: "＄ US-Dollar",
     eur: "€ Euro",
     gbp: "£ Britisches Pfund",
+    currencyRateLoading: "BNB-Wechselkurs wird geladen…",
+    currencyRateUnavailable: "Der BNB-Wechselkurs ist derzeit nicht verfügbar.",
+    currencyRateLine: "BNB-Kurs vom {date}: 1 EUR = {rate} {currency}",
+    currencyRateSource: "Quelle: Bulgarische Nationalbank (BNB)",
     campaignStart: "Kampagnenstart",
     campaignEnd: "Kampagnenende",
     totalRevenue: "Gesamtumsatz",
@@ -156,6 +172,10 @@ const translations = {
     usd: "＄ Dollar américain",
     eur: "€ Euro",
     gbp: "£ Livre sterling",
+    currencyRateLoading: "Chargement du taux de change de la BNB…",
+    currencyRateUnavailable: "Le taux de change de la BNB est indisponible.",
+    currencyRateLine: "Taux de la BNB au {date} : 1 EUR = {rate} {currency}",
+    currencyRateSource: "Source : Banque nationale de Bulgarie (BNB)",
     campaignStart: "Début de campagne",
     campaignEnd: "Fin de campagne",
     totalRevenue: "Revenu total",
@@ -192,6 +212,10 @@ const translations = {
     usd: "＄ Δολάριο ΗΠΑ",
     eur: "€ Ευρώ",
     gbp: "£ Βρετανική λίρα",
+    currencyRateLoading: "Φόρτωση ισοτιμίας από την BNB…",
+    currencyRateUnavailable: "Η ισοτιμία της BNB δεν είναι διαθέσιμη αυτήν τη στιγμή.",
+    currencyRateLine: "Ισοτιμία BNB για {date}: 1 EUR = {rate} {currency}",
+    currencyRateSource: "Πηγή: Εθνική Τράπεζα της Βουλγαρίας (BNB)",
     campaignStart: "Έναρξη καμπάνιας",
     campaignEnd: "Λήξη καμπάνιας",
     totalRevenue: "Συνολικά έσοδα",
@@ -228,6 +252,10 @@ const translations = {
     usd: "＄ Dolar american",
     eur: "€ Euro",
     gbp: "£ Liră sterlină",
+    currencyRateLoading: "Se încarcă rata de schimb BNB…",
+    currencyRateUnavailable: "Rata de schimb BNB nu este disponibilă momentan.",
+    currencyRateLine: "Cursul BNB din {date}: 1 EUR = {rate} {currency}",
+    currencyRateSource: "Sursa: Banca Națională a Bulgariei (BNB)",
     campaignStart: "Începutul campaniei",
     campaignEnd: "Sfârșitul campaniei",
     totalRevenue: "Venituri totale",
@@ -267,6 +295,9 @@ const gridLines = byId("gridLines");
 const xAxis = byId("xAxis");
 const yAxis = byId("yAxis");
 const formError = byId("formError");
+const currencyRateElement = byId("currencyRate");
+let latestExchangeRates = null;
+let exchangeRateLoadFailed = false;
 const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
 
 if (Object.prototype.hasOwnProperty.call(translations, requestedLanguage)) {
@@ -409,6 +440,60 @@ function update() {
   renderChart(totals, months);
 }
 
+function updateCurrencyRate() {
+  const labels = copy();
+  if (!latestExchangeRates) {
+    currencyRateElement.textContent = exchangeRateLoadFailed
+      ? labels.currencyRateUnavailable
+      : labels.currencyRateLoading;
+    return;
+  }
+
+  const locale = {
+    en: "en-US",
+    bg: "bg-BG",
+    es: "es-ES",
+    de: "de-DE",
+    fr: "fr-FR",
+    el: "el-GR",
+    ro: "ro-RO"
+  }[languageInput.value] || "en-US";
+  const rate = Number(latestExchangeRates.rates[currencyInput.value])
+    .toLocaleString(locale, { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+  currencyRateElement.textContent = labels.currencyRateLine
+    .replace("{date}", latestExchangeRates.date)
+    .replace("{rate}", rate)
+    .replace("{currency}", currencyInput.value);
+}
+
+async function loadCurrencyRates() {
+  try {
+    const response = await fetch("/api/exchange-rates", {
+      headers: { Accept: "application/json" }
+    });
+    if (!response.ok) {
+      throw new Error(`Exchange-rate service returned HTTP ${response.status}.`);
+    }
+
+    const data = await response.json();
+    const validDate = typeof data.date === "string" && /^\d{2}\.\d{2}\.\d{4}$/.test(data.date);
+    const validRates = data.rates && ["USD", "EUR", "GBP"].every((code) => {
+      const rate = Number(data.rates[code]);
+      return Number.isFinite(rate) && rate > 0;
+    });
+    if (!validDate || !validRates) {
+      throw new Error("The exchange-rate service returned invalid data.");
+    }
+
+    latestExchangeRates = data;
+    exchangeRateLoadFailed = false;
+  } catch (error) {
+    console.error("Could not load BNB exchange rates.", error);
+    exchangeRateLoadFailed = true;
+  }
+  updateCurrencyRate();
+}
+
 function applyLanguage() {
   const labels = copy();
   document.documentElement.lang = languageInput.value;
@@ -424,6 +509,7 @@ function applyLanguage() {
     const key = element.dataset.copyAria;
     element.setAttribute("aria-label", labels[key]);
   });
+  updateCurrencyRate();
   update();
 }
 
@@ -432,6 +518,7 @@ function updateCurrency() {
   document.querySelectorAll(".currency-symbol").forEach((element) => {
     element.textContent = symbols[currencyInput.value];
   });
+  updateCurrencyRate();
 }
 
 [revenueInput, averageOrderInput, startDateInput, endDateInput, leadSlider, prospectSlider]
@@ -442,3 +529,4 @@ currencyInput.addEventListener("change", updateCurrency);
 
 applyLanguage();
 updateCurrency();
+loadCurrencyRates();
